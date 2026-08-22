@@ -1,0 +1,102 @@
+<section class="auth-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+        <div class="auth-card">
+          <div class="text-center mb-4">
+            <div class="auth-icon mb-3">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <h2 class="auth-title">Create Account</h2>
+            <p class="text-muted">Join us for pure, handmade hair care</p>
+          </div>
+
+          <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="fullName"
+                [class.is-invalid]="f['fullName'].touched && f['fullName'].invalid"
+                placeholder="Your full name">
+              <div class="invalid-feedback" *ngIf="f['fullName'].touched && f['fullName'].errors?.['required']">
+                Full name is required.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input
+                type="email"
+                class="form-control"
+                formControlName="email"
+                [class.is-invalid]="f['email'].touched && f['email'].invalid"
+                placeholder="you@example.com">
+              <div class="invalid-feedback" *ngIf="f['email'].touched && f['email'].errors?.['required']">
+                Email is required.
+              </div>
+              <div class="invalid-feedback" *ngIf="f['email'].touched && f['email'].errors?.['email']">
+                Enter a valid email address.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Phone</label>
+              <input
+                type="tel"
+                class="form-control"
+                formControlName="phone"
+                [class.is-invalid]="f['phone'].touched && f['phone'].invalid"
+                placeholder="10-digit mobile number">
+              <div class="invalid-feedback" *ngIf="f['phone'].touched && f['phone'].errors?.['required']">
+                Phone number is required.
+              </div>
+              <div class="invalid-feedback" *ngIf="f['phone'].touched && f['phone'].errors?.['pattern']">
+                Enter a valid 10-digit phone number.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                formControlName="password"
+                [class.is-invalid]="f['password'].touched && f['password'].invalid"
+                placeholder="At least 6 characters">
+              <div class="invalid-feedback" *ngIf="f['password'].touched && f['password'].errors?.['required']">
+                Password is required.
+              </div>
+              <div class="invalid-feedback" *ngIf="f['password'].touched && f['password'].errors?.['minlength']">
+                Password must be at least 6 characters.
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Confirm Password</label>
+              <input
+                type="password"
+                class="form-control"
+                formControlName="confirmPassword"
+                [class.is-invalid]="f['confirmPassword'].touched && form.errors?.['mismatch']"
+                placeholder="Re-enter your password">
+              <div class="invalid-feedback" *ngIf="f['confirmPassword'].touched && form.errors?.['mismatch']">
+                Passwords do not match.
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-brand w-100 py-2" [disabled]="submitting">
+              <span *ngIf="!submitting"><i class="fa-solid fa-user-plus me-2"></i>Register</span>
+              <span *ngIf="submitting"><span class="spinner-border spinner-border-sm me-2"></span>Creating account...</span>
+            </button>
+          </form>
+
+          <p class="text-center mt-4 mb-0 text-muted">
+            Already have an account? <a routerLink="/login" class="fw-semibold">Login here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

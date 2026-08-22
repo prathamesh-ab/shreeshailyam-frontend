@@ -1,0 +1,10 @@
+.products-page-section {
+  background-color: #fff;
+  min-height: 60vh;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  color: var(--gold);
+  opacity: 0.5;
+}

@@ -1,0 +1,163 @@
+<section class="detail-section py-5">
+  <div class="container">
+
+    <div class="spinner-container" *ngIf="loading">
+      <div class="spinner-border" role="status"></div>
+    </div>
+
+    <div class="text-center py-5" *ngIf="!loading && notFound">
+      <i class="fa-solid fa-box-open empty-icon mb-3"></i>
+      <h4>Product not found</h4>
+      <a routerLink="/products" class="btn btn-brand mt-3">Back to Products</a>
+    </div>
+
+    <div *ngIf="!loading && product">
+      <div class="row g-5">
+        <!-- Image -->
+        <div class="col-lg-6">
+          <div class="detail-image-wrapper">
+            <img [src]="product.imageUrl" [alt]="product.name" class="detail-image">
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="col-lg-6">
+          <h1 class="detail-title mb-3">{{ product.name }}</h1>
+          <p class="text-muted mb-4">{{ product.description }}</p>
+
+          <!-- Variant selector -->
+          <div class="mb-4" *ngIf="product.variants?.length">
+            <label class="detail-label mb-2">Size</label>
+            <div class="btn-group d-block">
+              <button
+                *ngFor="let variant of product.variants"
+                type="button"
+                class="btn me-2 mb-2"
+                [class.btn-brand]="selectedVariant?.variantId === variant.variantId"
+                [class.btn-outline-brand]="selectedVariant?.variantId !== variant.variantId"
+                (click)="selectVariant(variant)">
+                {{ variant.size }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Price -->
+          <div class="detail-price mb-4" *ngIf="selectedVariant">
+            &#8377;{{ selectedVariant.price }}
+            <small class="text-muted fs-6" *ngIf="selectedVariant.stockQuantity <= 5 && selectedVariant.stockQuantity > 0">
+              Only {{ selectedVariant.stockQuantity }} left in stock
+            </small>
+            <small class="text-danger fs-6" *ngIf="selectedVariant.stockQuantity <= 0">
+              Out of stock
+            </small>
+          </div>
+
+          <!-- Quantity + Add to cart -->
+          <div class="d-flex align-items-center gap-3 mb-4 flex-wrap">
+            <div class="qty-control d-flex align-items-center">
+              <button class="qty-btn" [disabled]="quantity <= 1" (click)="decreaseQty()">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <span class="qty-value">{{ quantity }}</span>
+              <button class="qty-btn" [disabled]="quantity >= 10" (click)="increaseQty()">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+
+            <button
+              class="btn btn-brand btn-lg flex-grow-1"
+              [disabled]="adding || !selectedVariant || selectedVariant.stockQuantity <= 0"
+              (click)="addToCart()">
+              <span *ngIf="!adding"><i class="fa-solid fa-cart-plus me-2"></i>Add to Cart</span>
+              <span *ngIf="adding"><span class="spinner-border spinner-border-sm me-2"></span>Adding...</span>
+            </button>
+          </div>
+
+          <!-- Benefits -->
+          <div class="detail-info-card mb-3" *ngIf="product.benefits">
+            <h6><i class="fa-solid fa-leaf me-2 text-brand"></i>Benefits</h6>
+            <p class="mb-0 text-muted small" style="white-space: pre-line;">{{ product.benefits }}</p>
+          </div>
+
+          <!-- Ingredients -->
+          <div class="detail-info-card" *ngIf="product.ingredients">
+            <h6><i class="fa-solid fa-seedling me-2 text-brand"></i>Ingredients</h6>
+            <p class="mb-0 text-muted small">{{ product.ingredients }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews for this product -->
+      <div class="mt-5 pt-5 border-top">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+          <h4 class="mb-0"><i class="fa-solid fa-star me-2 text-brand"></i>Customer Reviews</h4>
+          <button class="btn btn-outline-brand btn-sm" (click)="toggleReviewForm()">
+            <i class="fa-solid fa-pen me-2"></i>{{ showReviewForm ? 'Cancel' : 'Write a Review' }}
+          </button>
+        </div>
+
+        <!-- Review submission form -->
+        <div class="review-form-card mb-4" *ngIf="showReviewForm">
+          <form [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+            <div class="mb-3">
+              <label class="form-label d-block">Your Rating</label>
+              <div class="star-picker">
+                <i
+                  *ngFor="let n of [1,2,3,4,5]"
+                  class="fa-solid fa-star star-picker-icon"
+                  [class.filled]="n <= (hoveredStar || ratingValue)"
+                  (mouseenter)="hoveredStar = n"
+                  (mouseleave)="hoveredStar = 0"
+                  (click)="setRating(n)">
+                </i>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Your Review</label>
+              <textarea
+                class="form-control"
+                rows="3"
+                formControlName="comment"
+                [class.is-invalid]="commentControl?.touched && commentControl?.invalid"
+                placeholder="Tell others what you thought about this product..."
+                maxlength="500"></textarea>
+              <div class="invalid-feedback" *ngIf="commentControl?.touched && commentControl?.errors?.['required']">
+                Please write a comment.
+              </div>
+              <div class="invalid-feedback" *ngIf="commentControl?.touched && commentControl?.errors?.['minlength']">
+                Please write at least 10 characters.
+              </div>
+              <small class="text-muted">{{ commentControl?.value?.length || 0 }}/500</small>
+            </div>
+
+            <button type="submit" class="btn btn-brand" [disabled]="submittingReview">
+              <span *ngIf="!submittingReview"><i class="fa-solid fa-paper-plane me-2"></i>Submit Review</span>
+              <span *ngIf="submittingReview"><span class="spinner-border spinner-border-sm me-2"></span>Submitting...</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="spinner-container" *ngIf="loadingReviews">
+          <div class="spinner-border spinner-border-sm" role="status"></div>
+        </div>
+
+        <div *ngIf="!loadingReviews && reviews.length === 0" class="text-muted">
+          No reviews yet for this product. Be the first to share your thoughts!
+        </div>
+
+        <div class="row g-3" *ngIf="!loadingReviews && reviews.length > 0">
+          <div class="col-md-6" *ngFor="let review of reviews">
+            <div class="review-card">
+              <div class="mb-2">
+                <i class="fa-solid fa-star" *ngFor="let s of stars(review.rating)"></i>
+              </div>
+              <p class="mb-2 text-muted small">"{{ review.comment }}"</p>
+              <strong class="small">{{ review.userName }}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

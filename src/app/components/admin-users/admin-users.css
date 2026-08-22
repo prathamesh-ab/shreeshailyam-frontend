@@ -1,0 +1,52 @@
+.admin-page-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--espresso);
+}
+
+.admin-table-wrapper {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(139, 94, 60, 0.08);
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 12px 16px;
+  color: var(--brown);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--cream);
+}
+
+.admin-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--cream);
+  vertical-align: middle;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.status-confirmed { background-color: rgba(46, 92, 78, 0.12); color: var(--teal); }
+.status-pending { background-color: rgba(198, 123, 58, 0.12); color: var(--gold); }
+
+.empty-icon {
+  font-size: 3rem;
+  color: var(--gold);
+  opacity: 0.5;
+}

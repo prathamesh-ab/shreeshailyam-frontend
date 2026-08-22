@@ -1,0 +1,65 @@
+<section class="orders-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">Order History</span>
+      <h2 class="section-title">
+        <i class="fa-solid fa-list me-2"></i>My Orders
+      </h2>
+    </div>
+
+    <!-- Loading -->
+    <div class="spinner-container" *ngIf="loading">
+      <div class="spinner-border" role="status"></div>
+    </div>
+
+    <!-- Empty state -->
+    <!-- <div class="empty-orders text-center" *ngIf="!loading && orders.length === 0">
+      <i class="fa-solid fa-box-open empty-icon mb-3"></i>
+      <h4 class="mb-2">No orders yet</h4>
+      <p class="text-muted mb-4">When you place an order, it'll show up here.</p>
+      <a routerLink="/products" class="btn btn-brand px-4">
+        <i class="fa-solid fa-leaf me-2"></i>Start Shopping
+      </a>
+    </div> -->
+
+    <div class="empty-state" *ngIf="!loading && orders.length === 0">
+      <i class="fa-solid fa-box-open empty-state-icon"></i>
+      <h4>No orders yet</h4>
+      <p>When you place an order, it'll show up here.</p>
+      <a routerLink="/products" class="btn btn-brand px-4">
+        <i class="fa-solid fa-leaf me-2"></i>Start Shopping
+      </a>
+    </div>
+
+    <!-- Orders list -->
+    <div class="row justify-content-center" *ngIf="!loading && orders.length > 0">
+      <div class="col-lg-8">
+        <div class="order-row d-flex align-items-center flex-wrap gap-3" *ngFor="let order of orders"
+          (click)="viewOrder(order.orderId)">
+
+          <div class="order-row-icon">
+            <i class="fa-solid fa-box"></i>
+          </div>
+
+          <div class="flex-grow-1">
+            <h6 class="mb-1">{{ order.orderNumber }}</h6>
+            <small class="text-muted">
+              {{ order.orderDate | date:'mediumDate' }} &middot; {{ order.items.length }} item{{ order.items.length > 1
+              ? 's' : '' }}
+            </small>
+          </div>
+
+          <div class="order-row-total text-teal fw-bold">
+            &#8377;{{ order.totalAmount }}
+          </div>
+
+          <span class="status-badge {{ statusColor(order.orderStatus) }}">
+            <i class="fa-solid {{ statusIcon(order.orderStatus) }} me-2"></i>{{ order.orderStatus }}
+          </span>
+
+          <i class="fa-solid fa-chevron-right order-row-arrow"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

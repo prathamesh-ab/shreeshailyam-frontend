@@ -1,0 +1,37 @@
+main {
+  min-height: 70vh;
+}
+
+.route-fade {
+  opacity: 0;
+}
+
+.fade-a {
+  animation: routeFadeIn 0.4s ease forwards;
+}
+
+.fade-b {
+  animation: routeFadeIn2 0.4s ease forwards;
+}
+
+@keyframes routeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes routeFadeIn2 {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

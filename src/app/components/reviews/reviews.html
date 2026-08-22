@@ -1,0 +1,44 @@
+<section class="reviews-page-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">Customer Stories</span>
+      <h2 class="section-title">
+        <i class="fa-solid fa-star me-2"></i>What Our Customers Say
+      </h2>
+      <p class="text-muted mx-auto" style="max-width: 500px;">
+        Real experiences from real people who've made Shreeshailyam part of their hair care routine.
+      </p>
+    </div>
+
+    <div class="spinner-container" *ngIf="loading">
+      <div class="spinner-border" role="status"></div>
+    </div>
+
+    <div class="row g-4" *ngIf="!loading && reviews.length > 0">
+      <div class="col-md-6 col-lg-4" *ngFor="let review of reviews">
+        <div class="review-page-card h-100">
+          <div class="review-stars mb-3">
+            <i class="fa-solid fa-star" *ngFor="let s of stars(review.rating)"></i>
+          </div>
+          <p class="review-comment mb-4">"{{ review.comment }}"</p>
+          <div class="review-footer">
+            <div class="review-avatar">{{ review.userName.charAt(0) }}</div>
+            <div>
+              <strong class="d-block">{{ review.userName }}</strong>
+              <small class="text-muted">{{ review.productName }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="!loading && reviews.length === 0">
+      <i class="fa-solid fa-star empty-state-icon"></i>
+      <h5>No reviews yet</h5>
+      <p>Be the first to share your experience after your purchase.</p>
+      <a routerLink="/products" class="btn btn-brand px-4">
+        <i class="fa-solid fa-leaf me-2"></i>Shop Products
+      </a>
+    </div>
+  </div>
+</section>

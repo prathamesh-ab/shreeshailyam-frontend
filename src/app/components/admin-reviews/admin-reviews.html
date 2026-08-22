@@ -1,0 +1,51 @@
+<div class="admin-page">
+  <h3 class="admin-page-title mb-4"><i class="fa-solid fa-star me-2"></i>Reviews</h3>
+
+  <div class="spinner-container" *ngIf="loading">
+    <div class="spinner-border" role="status"></div>
+  </div>
+
+  <div class="row g-3" *ngIf="!loading && reviews.length > 0">
+    <div class="col-12" *ngFor="let review of reviews">
+      <div class="admin-review-card d-flex justify-content-between align-items-start flex-wrap gap-3">
+        <div class="flex-grow-1">
+          <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+            <strong>{{ review.userName }}</strong>
+            <span class="text-muted small">on {{ review.productName }}</span>
+            <span class="pending-badge" *ngIf="!review.isApproved">
+              <i class="fa-solid fa-triangle-exclamation me-1"></i>Pending
+            </span>
+          </div>
+
+          <div class="mb-2">
+            <i class="fa-solid fa-star" *ngFor="let s of stars(review.rating)"></i>
+          </div>
+
+          <p class="mb-0 text-muted">{{ review.comment }}</p>
+          <small class="text-muted">{{ review.createdAt | date:'medium' }}</small>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button
+            *ngIf="!review.isApproved"
+            class="btn btn-teal btn-sm"
+            [disabled]="processingReviewId === review.reviewId"
+            (click)="approve(review.reviewId)">
+            <i class="fa-solid fa-check"></i>
+          </button>
+          <button
+            class="btn btn-outline-danger btn-sm"
+            [disabled]="processingReviewId === review.reviewId"
+            (click)="remove(review.reviewId)">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center py-5" *ngIf="!loading && reviews.length === 0">
+    <i class="fa-solid fa-star empty-icon mb-3"></i>
+    <p class="text-muted">No reviews yet.</p>
+  </div>
+</div>

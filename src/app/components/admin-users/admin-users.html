@@ -1,0 +1,41 @@
+<div class="admin-page">
+  <h3 class="admin-page-title mb-4"><i class="fa-solid fa-user me-2"></i>Users</h3>
+
+  <div class="spinner-container" *ngIf="loading">
+    <div class="spinner-border" role="status"></div>
+  </div>
+
+  <div class="admin-table-wrapper" *ngIf="!loading">
+    <table class="admin-table" *ngIf="users.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Admin</th>
+          <th>Joined</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.userId }}</td>
+          <td class="fw-semibold">{{ user.fullName }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phone }}</td>
+          <td>
+            <span class="status-badge" [class.status-confirmed]="user.isAdmin" [class.status-pending]="!user.isAdmin">
+              {{ user.isAdmin ? 'Admin' : 'User' }}
+            </span>
+          </td>
+          <td>{{ user.createdAt | date:'mediumDate' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="text-center py-5" *ngIf="users.length === 0">
+      <i class="fa-solid fa-user empty-icon mb-3"></i>
+      <p class="text-muted">No users found.</p>
+    </div>
+  </div>
+</div>

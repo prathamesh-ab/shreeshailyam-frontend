@@ -1,0 +1,107 @@
+.orders-section {
+  background-color: var(--cream);
+  min-height: 60vh;
+}
+
+.empty-orders {
+  background: #fff;
+  border-radius: 16px;
+  padding: 4rem 2rem;
+  max-width: 500px;
+  margin: 0 auto;
+  box-shadow: 0 10px 30px rgba(139, 94, 60, 0.08);
+}
+
+.empty-icon {
+  font-size: 3.5rem;
+  color: var(--gold);
+  opacity: 0.5;
+}
+
+.order-row {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 15px rgba(139, 94, 60, 0.06);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.order-row:hover {
+  box-shadow: 0 10px 25px rgba(139, 94, 60, 0.12);
+  transform: translateY(-2px);
+}
+
+.order-row-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold), #d99553);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.order-row-total {
+  min-width: 80px;
+}
+
+.order-row-arrow {
+  color: var(--brown);
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.order-row:hover .order-row-arrow {
+  opacity: 1;
+}
+
+/* Status badges — same palette as order-success page */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background-color: rgba(198, 123, 58, 0.12);
+  color: var(--gold);
+}
+
+.status-review {
+  background-color: rgba(139, 94, 60, 0.12);
+  color: var(--brown);
+}
+
+.status-confirmed {
+  background-color: rgba(46, 92, 78, 0.12);
+  color: var(--teal);
+}
+
+.status-delivered {
+  background-color: rgba(46, 92, 78, 0.2);
+  color: var(--teal);
+}
+
+.status-cancelled {
+  background-color: rgba(178, 58, 72, 0.12);
+  color: #B23A48;
+}
+
+@media (max-width: 576px) {
+  .order-row {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+  .order-row-arrow {
+    display: none;
+  }
+}

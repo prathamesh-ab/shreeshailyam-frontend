@@ -1,0 +1,12 @@
+<div class="toast-container">
+  <div
+    *ngFor="let toast of (toasts$ | async)"
+    class="toast-item toast-{{ toast.type }}"
+    role="alert">
+    <i class="fa-solid {{ iconFor(toast.type) }} me-2"></i>
+    <span class="flex-grow-1">{{ toast.message }}</span>
+    <button type="button" class="btn-close-toast" (click)="dismiss(toast.id)">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+</div>

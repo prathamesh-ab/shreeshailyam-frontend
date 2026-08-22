@@ -1,0 +1,97 @@
+<nav class="app-navbar" [class.scrolled]="scrolled">
+  <div class="container">
+    <div class="navbar-inner">
+
+      <!-- Brand -->
+      <a class="brand" routerLink="/" (click)="menuOpen = false">
+        <span class="brand-icon"><i class="fa-solid fa-leaf"></i></span>
+        <span class="brand-text">Shreeshailyam</span>
+      </a>
+
+      <!-- Desktop nav -->
+      <ul class="nav-links d-none d-lg-flex">
+        <li>
+          <a routerLink="/products" routerLinkActive="active" class="nav-link-item">Products</a>
+        </li>
+        <li>
+          <a routerLink="/reviews" routerLinkActive="active" class="nav-link-item">Reviews</a>
+        </li>
+        <li *ngIf="currentUser$ | async">
+          <a routerLink="/my-orders" routerLinkActive="active" class="nav-link-item">My Orders</a>
+        </li>
+        <li *ngIf="(currentUser$ | async)?.isAdmin">
+          <a routerLink="/admin/orders" routerLinkActive="active" class="nav-link-item">
+            <i class="fa-solid fa-shield-halved me-1"></i>Admin
+          </a>
+        </li>
+      </ul>
+
+      <!-- Right side actions -->
+      <div class="navbar-actions">
+        <a routerLink="/cart" class="cart-btn" title="Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span *ngIf="(cartCount$ | async) as count" class="cart-badge">{{ count }}</span>
+        </a>
+
+        <ng-container *ngIf="currentUser$ | async as user; else guestLinks">
+          <div class="user-chip d-none d-lg-flex">
+            <span class="user-avatar">{{ user.fullName.charAt(0) }}</span>
+            <span class="user-name">{{ user.fullName.split(' ')[0] }}</span>
+          </div>
+          <button class="btn-logout d-none d-lg-inline-flex" (click)="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </ng-container>
+
+        <ng-template #guestLinks>
+          <a routerLink="/login" class="btn-ghost d-none d-lg-inline-flex">Login</a>
+          <a routerLink="/register" class="btn-gradient d-none d-lg-inline-flex">Register</a>
+        </ng-template>
+
+        <!-- Animated hamburger -->
+        <button class="hamburger d-lg-none" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" [class.open]="menuOpen">
+    <a routerLink="/products" class="mobile-link" (click)="menuOpen = false">
+      <i class="fa-solid fa-box"></i>Products
+    </a>
+    <a routerLink="/reviews" class="mobile-link" (click)="menuOpen = false">
+      <i class="fa-solid fa-star"></i>Reviews
+    </a>
+    <a routerLink="/cart" class="mobile-link" (click)="menuOpen = false">
+      <i class="fa-solid fa-cart-shopping"></i>Cart
+    </a>
+
+    <ng-container *ngIf="currentUser$ | async as user; else guestMobile">
+      <a routerLink="/my-orders" class="mobile-link" (click)="menuOpen = false">
+        <i class="fa-solid fa-list"></i>My Orders
+      </a>
+      <a *ngIf="user.isAdmin" routerLink="/admin/orders" class="mobile-link" (click)="menuOpen = false">
+        <i class="fa-solid fa-shield-halved"></i>Admin
+      </a>
+      <button class="mobile-link mobile-logout" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>Logout
+      </button>
+    </ng-container>
+
+    <ng-template #guestMobile>
+      <a routerLink="/login" class="mobile-link" (click)="menuOpen = false">
+        <i class="fa-solid fa-right-to-bracket"></i>Login
+      </a>
+      <a routerLink="/register" class="mobile-link mobile-cta" (click)="menuOpen = false">
+        <i class="fa-solid fa-user-plus"></i>Register
+      </a>
+    </ng-template>
+  </div>
+</nav>
+
+<!-- Spacer so page content doesn't sit under the fixed navbar -->
+<div class="navbar-spacer"></div>

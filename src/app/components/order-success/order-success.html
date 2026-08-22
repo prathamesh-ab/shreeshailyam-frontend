@@ -1,0 +1,131 @@
+<section class="order-section py-5">
+  <div class="container">
+    <div class="spinner-container" *ngIf="loading">
+      <div class="spinner-border" role="status"></div>
+    </div>
+
+    <div *ngIf="!loading && order">
+      <!-- Success header -->
+      <div class="text-center mb-5">
+        <i class="fa-solid fa-check-circle success-icon mb-3"></i>
+        <h2 class="section-title mb-2">Order Placed Successfully!</h2>
+        <p class="text-muted">Order Number: <strong class="text-teal">{{ order.orderNumber }}</strong></p>
+      </div>
+
+      <div class="row justify-content-center g-4">
+        <!-- Left: Order details -->
+        <div class="col-lg-6">
+          <div class="order-card mb-4">
+            <h5 class="mb-3"><i class="fa-solid fa-receipt me-2 text-brand"></i>Order Details</h5>
+
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">Order Total</span>
+              <span class="fw-bold text-teal">&#8377;{{ order.totalAmount }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">Shipping Address</span>
+              <span class="text-end" style="max-width: 60%;">{{ order.shippingAddress }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+              <span class="text-muted">Phone</span>
+              <span>{{ order.phone }}</span>
+            </div>
+
+            <span class="status-badge {{ statusColor(order.orderStatus) }}">
+              <i class="fa-solid {{ statusIcon(order.orderStatus) }} me-2"></i>{{ order.orderStatus }}
+            </span>
+          </div>
+
+          <!-- Order items -->
+          <div class="order-card">
+            <h5 class="mb-3"><i class="fa-solid fa-box me-2 text-brand"></i>Items</h5>
+            <div class="order-item d-flex justify-content-between mb-2" *ngFor="let item of order.items">
+              <div>
+                <div class="fw-semibold">{{ item.productName }}</div>
+                <small class="text-muted">{{ item.size }} &times; {{ item.quantity }}</small>
+              </div>
+              <div class="fw-semibold">&#8377;{{ item.subtotal }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Payment -->
+        <div class="col-lg-5">
+          <div class="order-card payment-card" *ngIf="order.orderStatus === 'Awaiting Payment'">
+            <h5 class="mb-3"><i class="fa-solid fa-mobile-alt me-2 text-brand"></i>Pay via UPI</h5>
+            <p class="text-muted small mb-3">Scan the QR code below or pay manually to our UPI ID, then submit your transaction ID.</p>
+
+            <div class="text-center mb-3">
+              <img [src]="qrCodeUrl" alt="UPI QR Code" class="qr-code-img">
+            </div>
+
+            <div class="upi-id-box text-center mb-4">
+              <small class="text-muted d-block mb-1">UPI ID</small>
+              <strong>{{ upiId }}</strong>
+            </div>
+
+            <form [formGroup]="paymentForm" (ngSubmit)="submitPayment()">
+              <div class="mb-3">
+                <label class="form-label">Transaction ID</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="transactionId"
+                  [class.is-invalid]="f['transactionId'].touched && f['transactionId'].invalid"
+                  placeholder="Enter UPI transaction reference">
+                <div class="invalid-feedback" *ngIf="f['transactionId'].touched && f['transactionId'].errors?.['required']">
+                  Transaction ID is required.
+                </div>
+                <div class="invalid-feedback" *ngIf="f['transactionId'].touched && f['transactionId'].errors?.['minlength']">
+                  Please enter a valid transaction ID.
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-brand w-100 py-2" [disabled]="submitting">
+                <span *ngIf="!submitting"><i class="fa-solid fa-check-circle me-2"></i>I Have Paid</span>
+                <span *ngIf="submitting"><span class="spinner-border spinner-border-sm me-2"></span>Submitting...</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Status messages for other states -->
+          <div class="order-card text-center" *ngIf="order.orderStatus === 'Under Review'">
+            <i class="fa-solid fa-magnifying-glass status-display-icon mb-3"></i>
+            <h6 class="mb-2">Payment Under Review</h6>
+            <p class="text-muted small mb-0">We've received your transaction ID and our team is verifying it. This usually takes a few hours.</p>
+          </div>
+
+          <div class="order-card text-center" *ngIf="order.orderStatus === 'Confirmed'">
+            <i class="fa-solid fa-check-circle status-display-icon confirmed mb-3"></i>
+            <h6 class="mb-2">Payment Confirmed</h6>
+            <p class="text-muted small mb-0">Your order is confirmed and will be shipped soon.</p>
+          </div>
+
+          <div class="order-card text-center" *ngIf="order.orderStatus === 'Shipped'">
+            <i class="fa-solid fa-truck-fast status-display-icon confirmed mb-3"></i>
+            <h6 class="mb-2">Order Shipped</h6>
+            <p class="text-muted small mb-0">Your order is on its way!</p>
+          </div>
+
+          <div class="order-card text-center" *ngIf="order.orderStatus === 'Delivered'">
+            <i class="fa-solid fa-box-open status-display-icon confirmed mb-3"></i>
+            <h6 class="mb-2">Delivered</h6>
+            <p class="text-muted small mb-0">Your order has been delivered. We hope you love it!</p>
+          </div>
+
+          <div class="order-card text-center" *ngIf="order.orderStatus === 'Cancelled'">
+            <i class="fa-solid fa-circle-xmark status-display-icon cancelled mb-3"></i>
+            <h6 class="mb-2">Order Cancelled</h6>
+            <p class="text-muted small mb-0">This order has been cancelled.</p>
+          </div>
+
+          <div class="text-center mt-4">
+            <a routerLink="/my-orders" class="btn btn-outline-brand">
+              <i class="fa-solid fa-list me-2"></i>View All Orders
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,120 @@
+<!-- ===== HERO SECTION ===== -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center min-vh-hero">
+      <div class="col-lg-6 text-center text-lg-start">
+        <span class="hero-badge mb-3 d-inline-block">
+          <i class="fa-solid fa-leaf me-2"></i>100% Handmade Ayurvedic Care
+        </span>
+        <h1 class="hero-title mb-3">Where Tradition<br>Meets Pure Hair Care</h1>
+        <p class="hero-subtitle mb-4">
+          A traditional blend of Hibiscus, Neem, Curry Leaves, Aloe Vera, and Amla —
+          slow-cooked the old way, for hair that remembers its roots.
+        </p>
+        <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap">
+          <a routerLink="/products" class="btn btn-brand btn-lg px-4">
+            <i class="fa-solid fa-cart-plus me-2"></i>Shop Now
+          </a>
+          <a routerLink="/reviews" class="btn btn-outline-brand btn-lg px-4">
+            Read Reviews
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 mt-5 mt-lg-0 text-center">
+        <div class="hero-image-wrapper mx-auto">
+          <i class="fa-solid fa-spa hero-icon-decor"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURE ICONS ===== -->
+<section class="features-section py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3" *ngFor="let f of features; let i = index">
+        <div class="feature-card text-center h-100" appScrollReveal [revealDelay]="i * 100">
+          <div class="feature-icon mb-3">
+            <i class="fa-solid {{ f.icon }}"></i>
+          </div>
+          <h5 class="feature-title">{{ f.title }}</h5>
+          <p class="feature-text text-muted small mb-0">{{ f.text }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIDEO SECTION ===== -->
+<section class="video-section py-5">
+  <div class="container text-center" appScrollReveal>
+    <span class="section-eyebrow">The Making Process</span>
+    <h2 class="section-title mb-3">Watch How It's Made</h2>
+    <p class="text-muted mb-4 mx-auto" style="max-width: 500px;">
+      Every bottle is slow-cooked by hand, the same way it's been done for generations.
+    </p>
+    <app-video-embed></app-video-embed>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS GRID ===== -->
+<section class="products-section py-5">
+  <div class="container">
+    <div class="text-center mb-5" appScrollReveal>
+      <span class="section-eyebrow">Our Collection</span>
+      <h2 class="section-title">Shop the Oil</h2>
+    </div>
+
+    <div class="row g-4" *ngIf="!loadingProducts; else loadingBlock">
+      <div class="col-md-6 col-lg-4 mx-auto" *ngFor="let product of products; let i = index">
+        <div appScrollReveal [revealDelay]="i * 120">
+          <app-product-card [product]="product"></app-product-card>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #loadingBlock>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 mx-auto" *ngFor="let s of [1,2,3]">
+          <app-product-skeleton></app-product-skeleton>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS CAROUSEL ===== -->
+<section class="testimonials-section py-5" *ngIf="!loadingReviews && reviews.length">
+  <div class="container">
+    <div class="text-center mb-5" appScrollReveal>
+      <span class="section-eyebrow">Loved By Many</span>
+      <h2 class="section-title">What Our Customers Say</h2>
+    </div>
+
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" appScrollReveal>
+      <div class="carousel-inner">
+        <div
+          class="carousel-item"
+          [class.active]="i === 0"
+          *ngFor="let review of reviews; let i = index">
+          <div class="testimonial-card mx-auto text-center">
+            <div class="testimonial-stars mb-3">
+              <i class="fa-solid fa-star" *ngFor="let s of stars(review.rating)"></i>
+            </div>
+            <p class="testimonial-comment mb-4">"{{ review.comment }}"</p>
+            <h6 class="testimonial-name mb-0">{{ review.userName }}</h6>
+            <small class="text-muted">{{ review.productName }}</small>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+        <span class="carousel-nav-icon"><i class="fa-solid fa-chevron-left"></i></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+        <span class="carousel-nav-icon"><i class="fa-solid fa-chevron-right"></i></span>
+      </button>
+    </div>
+  </div>
+</section>

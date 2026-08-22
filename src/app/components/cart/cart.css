@@ -1,0 +1,120 @@
+.cart-section {
+  background-color: var(--cream);
+  min-height: 60vh;
+}
+
+.empty-cart {
+  background: #fff;
+  border-radius: 16px;
+  padding: 4rem 2rem;
+  max-width: 500px;
+  margin: 0 auto;
+  box-shadow: 0 10px 30px rgba(139, 94, 60, 0.08);
+}
+
+.empty-icon {
+  font-size: 3.5rem;
+  color: var(--gold);
+  opacity: 0.5;
+}
+
+.cart-item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 15px rgba(139, 94, 60, 0.06);
+  transition: box-shadow 0.3s ease;
+}
+
+.cart-item:hover {
+  box-shadow: 0 8px 25px rgba(139, 94, 60, 0.12);
+}
+
+.cart-item-icon {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold), #d99553);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+.cart-size-badge {
+  background-color: rgba(46, 92, 78, 0.1);
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.qty-control {
+  background-color: var(--cream);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--espresso);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+}
+
+.qty-btn:hover:not(:disabled) {
+  background-color: var(--gold);
+  color: #fff;
+}
+
+.qty-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.qty-value {
+  width: 32px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.cart-item-subtotal {
+  min-width: 80px;
+  text-align: right;
+}
+
+.remove-btn {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(178, 58, 72, 0.1);
+  color: #B23A48;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.remove-btn:hover:not(:disabled) {
+  background-color: #B23A48;
+  color: #fff;
+}
+
+.cart-summary {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(139, 94, 60, 0.08);
+  position: sticky;
+  top: 90px;
+}

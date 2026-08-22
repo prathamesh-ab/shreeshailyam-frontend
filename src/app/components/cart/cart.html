@@ -1,0 +1,93 @@
+<section class="cart-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">Your Selection</span>
+      <h2 class="section-title">
+        <i class="fa-solid fa-cart-shopping me-2"></i>Shopping Cart
+      </h2>
+    </div>
+
+    <!-- Loading -->
+    <div class="spinner-container" *ngIf="loading">
+      <div class="spinner-border" role="status"></div>
+    </div>
+
+    <!-- Empty cart -->
+    <!-- <div class="empty-cart text-center" *ngIf="!loading && cart && cart.items.length === 0">
+      <i class="fa-solid fa-box empty-icon mb-3"></i>
+      <h4 class="mb-2">Your cart is empty</h4>
+      <p class="text-muted mb-4">Looks like you haven't added anything yet.</p>
+      <a routerLink="/products" class="btn btn-brand px-4">
+        <i class="fa-solid fa-leaf me-2"></i>Browse Products
+      </a>
+    </div> -->
+    <div class="empty-state" *ngIf="!loading && cart && cart.items.length === 0">
+      <i class="fa-solid fa-box empty-state-icon"></i>
+      <h4>Your cart is empty</h4>
+      <p>Looks like you haven't added anything yet.</p>
+      <a routerLink="/products" class="btn btn-brand px-4">
+        <i class="fa-solid fa-leaf me-2"></i>Browse Products
+      </a>
+    </div>
+
+    <!-- Cart items -->
+    <div class="row" *ngIf="!loading && cart && cart.items.length > 0">
+      <div class="col-lg-8">
+        <div class="cart-item d-flex align-items-center flex-wrap gap-3" *ngFor="let item of cart.items">
+          <div class="cart-item-icon">
+            <i class="fa-solid fa-box"></i>
+          </div>
+
+          <div class="flex-grow-1">
+            <h6 class="mb-1">{{ item.productName }}</h6>
+            <span class="badge cart-size-badge">{{ item.size }}</span>
+            <p class="mb-0 mt-1 text-muted small">&#8377;{{ item.price }} each</p>
+          </div>
+
+          <div class="qty-control d-flex align-items-center">
+            <button class="qty-btn" [disabled]="updatingItemId === item.cartItemId || item.quantity <= 1"
+              (click)="decreaseQty(item.cartItemId, item.quantity)">
+              <i class="fa-solid fa-minus"></i>
+            </button>
+            <span class="qty-value">{{ item.quantity }}</span>
+            <button class="qty-btn" [disabled]="updatingItemId === item.cartItemId"
+              (click)="increaseQty(item.cartItemId, item.quantity)">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+
+          <div class="cart-item-subtotal text-teal fw-bold">
+            &#8377;{{ item.subtotal }}
+          </div>
+
+          <button class="remove-btn" [disabled]="updatingItemId === item.cartItemId"
+            (click)="removeItem(item.cartItemId)" title="Remove item">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="col-lg-4 mt-4 mt-lg-0">
+        <div class="cart-summary">
+          <h5 class="mb-4">Order Summary</h5>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Items</span>
+            <span>{{ cart.items.length }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-3 pb-3 border-bottom">
+            <span class="text-muted">Subtotal</span>
+            <span>&#8377;{{ cart.totalAmount }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-4">
+            <span class="fw-bold fs-5">Total</span>
+            <span class="fw-bold fs-5 text-teal">&#8377;{{ cart.totalAmount }}</span>
+          </div>
+          <button class="btn btn-brand w-100 py-2" (click)="goToCheckout()">
+            <i class="fa-solid fa-arrow-right me-2"></i>Proceed to Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -59,7 +59,9 @@
               "buildTarget": "shreeshailyam-frontend:build:production"
             },
             "development": {
-              "buildTarget": "shreeshailyam-frontend:build:development"
+              "buildTarget": "shreeshailyam-frontend:build:development",
+              "proxyConfig": "proxy.conf.json",
+              "ssl": true
             }
           },
           "defaultConfiguration": "development"
