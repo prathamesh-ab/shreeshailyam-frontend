@@ -87,21 +87,40 @@
   .admin-wrapper {
     flex-direction: column;
   }
+
   .admin-sidebar {
     width: 100%;
     min-width: 0;
-    flex-direction: row;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
     padding: 1rem;
+    gap: 0.75rem;
   }
+
   .admin-sidebar-header {
     display: none;
   }
+
   .admin-nav {
     flex-direction: row;
-    flex-grow: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
   }
+
+  .admin-nav-link {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
   .admin-logout-btn {
-    width: auto;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .admin-content {
+    padding: 1.25rem;
   }
 }

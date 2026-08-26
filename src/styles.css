@@ -1,3 +1,9 @@
+/* ===== Prevent horizontal overflow app-wide ===== */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 :root {
   --gold: #C67B3A;
   --brown: #8B5E3C;
@@ -30,6 +36,7 @@ a:hover {
   color: var(--gold);
 }
 
+/* Buttons */
 .btn-brand {
   background-color: var(--gold);
   border-color: var(--gold);
@@ -62,22 +69,27 @@ a:hover {
   color: #fff;
 }
 
+/* Cards */
 .card {
   border: 1px solid rgba(139, 94, 60, 0.15);
   border-radius: 10px;
 }
 
+/* Utility text colors matching theme */
 .text-brand { color: var(--gold); }
 .text-brown { color: var(--brown); }
 .text-teal { color: var(--teal); }
 .bg-cream { background-color: var(--cream); }
 
+/* Loading spinner container */
 .spinner-container {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 200px;
 }
+
+/* Add to existing styles.css */
 
 .btn {
   border-radius: 8px;
@@ -90,6 +102,10 @@ a:hover {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* .spinner-border {
+  color: var(--gold);
+} */
+/* ===== Custom Branded Loader ===== */
 .spinner-border {
   display: inline-block;
   width: 3rem;
@@ -115,6 +131,7 @@ a:hover {
   }
 }
 
+/* ===== Scroll Reveal ===== */
 .scroll-reveal {
   opacity: 0;
   transform: translateY(28px);
@@ -126,11 +143,15 @@ a:hover {
   transform: translateY(0);
 }
 
+/* ===== Custom Scrollbar ===== */
+
+/* Firefox */
 html {
   scrollbar-width: thin;
   scrollbar-color: var(--gold) var(--cream);
 }
 
+/* Chrome, Edge, Safari (WebKit) */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -154,6 +175,8 @@ html {
   background: var(--cream);
 }
 
+/* ===== Button Micro-Interactions ===== */
+
 .btn {
   transition: transform 0.15s ease, box-shadow 0.25s ease, background-color 0.3s ease, opacity 0.3s ease;
 }
@@ -162,6 +185,7 @@ html {
   transform: scale(0.96);
 }
 
+/* Gold gradient buttons get a lift on hover to complement the press effect */
 .btn-brand:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(198, 123, 58, 0.35);
@@ -190,12 +214,14 @@ html {
   transform: scale(0.96) translateY(0);
 }
 
+/* Disabled buttons shouldn't look interactive at all */
 .btn:disabled {
   transform: none !important;
   cursor: not-allowed;
   opacity: 0.65;
 }
 
+/* Icon-only circular buttons (cart badge, logout, qty controls, etc.) get a snappier press */
 .cart-btn:active,
 .btn-logout:active,
 .qty-btn:active:not(:disabled),
@@ -204,6 +230,7 @@ html {
   transform: scale(0.88);
 }
 
+/* ===== Shared Empty State ===== */
 .empty-state {
   background: #fff;
   border-radius: 16px;

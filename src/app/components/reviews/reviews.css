@@ -1,6 +1,8 @@
 .reviews-page-section {
   background-color: var(--cream);
   min-height: 60vh;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 .review-page-card {
