@@ -60,7 +60,6 @@
   opacity: 1;
 }
 
-/* Status badges — same palette as order-success page */
 .status-badge {
   display: inline-flex;
   align-items: center;
