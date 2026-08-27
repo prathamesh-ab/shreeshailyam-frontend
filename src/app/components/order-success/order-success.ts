@@ -18,7 +18,7 @@ export class OrderSuccess implements OnInit {
   submitting = false;
   orderId!: number;
 
-  upiId = 'shreeshailyam@upi';
+  upiId = 'padwalpriyanka9-4@okhdfcbank';
   qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?data=upi://pay?pa=shreeshailyam@upi&pn=Shreeshailyam&cu=INR';
 
   paymentForm: FormGroup;
